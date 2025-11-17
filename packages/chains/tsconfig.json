@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./",
+    "baseUrl": "./",
+    "paths": {
+      "@finai/core": ["../core/src"],
+      "@finai/chains": ["./src"],
+      "@finai/schemes": ["../schemes/src"],
+      "@finai/client": ["../client/src"],
+      "@finai/server": ["../server/src"],
+      "@finai/facilitator": ["../facilitator/src"],
+      "@finai/types": ["../types/src"],
+      "@finai/config": ["../config/src"],
+      "@finai/errors": ["../errors/src"],
+      "@finai/logging": ["../logging/src"],
+      "@finai/utils": ["../utils/src"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts"]
+}

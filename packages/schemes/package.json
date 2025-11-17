@@ -1,0 +1,62 @@
+{
+  "name": "@finai/schemes",
+  "version": "0.1.0",
+  "description": "FinAI Payment Schemes - Implementation of payment schemes for x402 protocol",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint . --ext .ts",
+    "lint:check": "eslint . --ext .ts --max-warnings 0",
+    "format": "prettier --write \"**/*.{ts,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,json,md}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "x402",
+    "payment-schemes",
+    "blockchain",
+    "web3"
+  ],
+  "author": "FinAI Team",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/finai/finai.git",
+    "directory": "packages/schemes"
+  },
+  "dependencies": {
+    "@finai/core": "workspace:*",
+    "@finai/chains": "workspace:*",
+    "ethers": "^6.13.4",
+    "viem": "^2.21.26",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "files": [
+    "dist"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "finai-monorepo",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=10.7.0"
+  },
+  "packageManager": "pnpm@10.7.0",
+  "version": "0.1.0",
+  "description": "FinAI Payment Protocol - A universal, efficient payment protocol supporting EVM and Solana networks",
+  "main": "index.js",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "lint:check": "turbo run lint:check",
+    "format": "turbo run format",
+    "format:check": "turbo run format:check",
+    "test": "turbo run test",
+    "test:watch": "turbo run test:watch",
+    "test:coverage": "turbo run test:coverage",
+    "clean": "turbo run clean",
+    "typecheck": "turbo run typecheck"
+  },
+  "keywords": [
+    "x402",
+    "payment-protocol",
+    "blockchain",
+    "ethereum",
+    "solana",
+    "evm",
+    "web3",
+    "payments"
+  ],
+  "author": "FinAI Team",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/finai/finai.git"
+  },
+  "workspaces": [
+    "packages/*",
+    "examples/*",
+    "docs"
+  ],
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.29.1",
+    "@typescript-eslint/parser": "^8.29.1",
+    "eslint": "^9.24.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-prettier": "^5.2.6",
+    "prettier": "3.5.2",
+    "turbo": "^2.5.0",
+    "typescript": "^5.7.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "typescript": "^5.7.3"
+    }
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "dotenv": "^17.2.3"
+  }
+}

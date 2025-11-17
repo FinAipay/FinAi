@@ -1,0 +1,23 @@
+{
+  "name": "finai-x402-demo",
+  "version": "1.0.0",
+  "description": "Complete FinAI x402 Protocol Demo with Client, Server, and Facilitator",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server",
+    "facilitator"
+  ],
+  "scripts": {
+    "install:all": "pnpm install",
+    "build:all": "pnpm -r build",
+    "dev:facilitator": "pnpm --filter finai-x402-facilitator-demo dev",
+    "dev:server": "pnpm --filter finai-x402-server-demo dev",
+    "dev:client": "pnpm --filter finai-x402-client-demo dev",
+    "start:all": "concurrently \"npm run dev:facilitator\" \"npm run dev:server\" \"npm run dev:client\"",
+    "demo": "node scripts/run-demo.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

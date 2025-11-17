@@ -1,0 +1,68 @@
+{
+  "name": "@finai/facilitator",
+  "version": "0.1.0",
+  "description": "FinAI Facilitator Service - Payment verification and settlement server",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "start": "node dist/cjs/server.js",
+    "lint": "eslint . --ext .ts",
+    "lint:check": "eslint . --ext .ts --max-warnings 0",
+    "format": "prettier --write \"**/*.{ts,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,json,md}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "x402",
+    "facilitator",
+    "payment-verification",
+    "blockchain",
+    "web3"
+  ],
+  "author": "FinAI Team",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/finai/finai.git",
+    "directory": "packages/facilitator"
+  },
+  "dependencies": {
+    "@finai/core": "workspace:*",
+    "@finai/chains": "workspace:*",
+    "@finai/schemes": "workspace:*",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/express": "^4.17.21",
+    "@types/cors": "^2.8.17",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "files": [
+    "dist"
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "$schema": "./payment-config.schema.json",
+  "version": "1.0",
+  "description": "x402 Payment Configuration - 多链多币配置示例",
+  
+  "networks": [
+    {
+      "id": "base-sepolia",
+      "name": "Base Sepolia Testnet",
+      "enabled": true,
+      "recipient": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+      "tokens": [
+        {
+          "address": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6,
+          "scheme": "exact",
+          "version": "2",
+          "description": "Official Circle USDC on Base Sepolia",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "name": "Base Mainnet",
+      "enabled": false,
+      "recipient": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+      "tokens": [
+        {
+          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6,
+          "scheme": "exact",
+          "version": "2",
+          "description": "Official Circle USDC on Base",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "ethereum",
+      "name": "Ethereum Mainnet",
+      "enabled": false,
+      "recipient": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+      "tokens": [
+        {
+          "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6,
+          "scheme": "exact",
+          "version": "2",
+          "description": "Official Circle USDC on Ethereum",
+          "enabled": true
+        },
+        {
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "name": "Dai Stablecoin",
+          "symbol": "DAI",
+          "decimals": 18,
+          "scheme": "exact-permit",
+          "version": "1",
+          "description": "MakerDAO Dai with EIP-2612 Permit",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "sepolia",
+      "name": "Ethereum Sepolia Testnet",
+      "enabled": false,
+      "recipient": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+      "tokens": [
+        {
+          "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6,
+          "scheme": "exact",
+          "version": "2",
+          "description": "Circle USDC on Sepolia",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "bsc-testnet",
+      "name": "BSC Testnet",
+      "enabled": false,
+      "recipient": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+      "tokens": [
+        {
+          "address": "0x你的测试USDC地址",
+          "name": "Test USDC",
+          "symbol": "USDC",
+          "decimals": 6,
+          "scheme": "exact",
+          "version": "2",
+          "description": "Test USDC on BSC Testnet",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "polygon",
+      "name": "Polygon Mainnet",
+      "enabled": false,
+      "recipient": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+      "tokens": [
+        {
+          "address": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6,
+          "scheme": "exact",
+          "version": "2",
+          "description": "Native USDC on Polygon",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "arbitrum",
+      "name": "Arbitrum One",
+      "enabled": false,
+      "recipient": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+      "tokens": [
+        {
+          "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6,
+          "scheme": "exact",
+          "version": "2",
+          "description": "Native USDC on Arbitrum",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "optimism",
+      "name": "Optimism Mainnet",
+      "enabled": false,
+      "recipient": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+      "tokens": [
+        {
+          "address": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6,
+          "scheme": "exact",
+          "version": "2",
+          "description": "Native USDC on Optimism",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "solana-devnet",
+      "name": "Solana Devnet",
+      "enabled": false,
+      "recipient": "7XSY3MrNHYLrS5K8BvT9fVJkMUbNcP9vXM8LnJ8fNZ9K",
+      "tokens": [
+        {
+          "address": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6,
+          "scheme": "exact",
+          "description": "SPL USDC on Solana Devnet",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "solana",
+      "name": "Solana Mainnet",
+      "enabled": false,
+      "recipient": "7XSY3MrNHYLrS5K8BvT9fVJkMUbNcP9vXM8LnJ8fNZ9K",
+      "tokens": [
+        {
+          "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6,
+          "scheme": "exact",
+          "description": "SPL USDC on Solana Mainnet",
+          "enabled": true
+        },
+        {
+          "address": "So11111111111111111111111111111111111111112",
+          "name": "Wrapped SOL",
+          "symbol": "SOL",
+          "decimals": 9,
+          "scheme": "exact",
+          "description": "Wrapped SOL (native token)",
+          "enabled": false
+        }
+      ]
+    }
+  ],
+  
+  "routes": {
+    "/api/premium/weather": {
+      "description": "Premium Weather API - High-quality weather data with 7-day forecast",
+      "amount": "1000000",
+      "mimeType": "application/json",
+      "recipient": "0x你的收款地址",
+      "networks": ["base-sepolia", "base"],
+      "schemes": ["exact"]
+    },
+    "/api/premium/forecast": {
+      "description": "Premium Extended Forecast - 14-day detailed forecast",
+      "amount": "2000000",
+      "mimeType": "application/json",
+      "recipient": "0x你的收款地址",
+      "networks": ["base-sepolia", "base", "ethereum"],
+      "schemes": ["exact", "exact-permit"]
+    }
+  },
+  
+  "defaults": {
+    "recipient": "0x你的默认收款地址",
+    "amount": "1000000",
+    "paymentTimeout": 300,
+    "mimeType": "application/json"
+  }
+}
+

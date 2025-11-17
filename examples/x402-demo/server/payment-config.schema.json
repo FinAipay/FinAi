@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "x402 Payment Configuration Schema",
+  "description": "Schema for configuring x402 payment server with multiple chains and tokens",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Configuration file version"
+    },
+    "description": {
+      "type": "string",
+      "description": "Configuration description"
+    },
+    "networks": {
+      "type": "array",
+      "description": "List of supported blockchain networks",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "enabled", "tokens"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Network identifier (e.g., 'base-sepolia', 'ethereum')",
+            "examples": ["base-sepolia", "base", "ethereum", "polygon", "arbitrum"]
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable network name"
+          },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether this network is enabled"
+        },
+        "recipient": {
+          "type": "string",
+          "description": "Network-specific recipient address (overrides default). EVM: 0x... format, SVM: base58 format"
+        },
+        "tokens": {
+            "type": "array",
+            "description": "List of supported tokens on this network",
+            "items": {
+              "type": "object",
+              "required": ["address", "name", "symbol", "decimals", "scheme", "enabled"],
+              "properties": {
+                "address": {
+                  "type": "string",
+                  "description": "Token contract address",
+                  "pattern": "^0x[a-fA-F0-9]{40}$"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Token name (for EIP-712 domain)"
+                },
+                "symbol": {
+                  "type": "string",
+                  "description": "Token symbol"
+                },
+                "decimals": {
+                  "type": "integer",
+                  "description": "Token decimals",
+                  "minimum": 0,
+                  "maximum": 18
+                },
+                "scheme": {
+                  "type": "string",
+                  "enum": ["exact", "exact-permit"],
+                  "description": "Payment scheme: 'exact' for EIP-3009, 'exact-permit' for EIP-2612"
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Token contract version (for EIP-712 domain)"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Token description"
+                },
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Whether this token is enabled"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "routes": {
+      "type": "object",
+      "description": "Route-specific payment configurations",
+      "patternProperties": {
+        "^/": {
+          "type": "object",
+          "required": ["description", "amount"],
+          "properties": {
+            "description": {
+              "type": "string",
+              "description": "Resource description"
+            },
+            "amount": {
+              "type": "string",
+              "description": "Payment amount in atomic units"
+            },
+            "mimeType": {
+              "type": "string",
+              "description": "Response MIME type",
+              "default": "application/json"
+            },
+            "recipient": {
+              "type": "string",
+              "description": "Recipient address for this route",
+              "pattern": "^0x[a-fA-F0-9]{40}$"
+            },
+            "networks": {
+              "type": "array",
+              "description": "Allowed networks for this route",
+              "items": {
+                "type": "string"
+              }
+            },
+            "schemes": {
+              "type": "array",
+              "description": "Allowed payment schemes for this route",
+              "items": {
+                "type": "string",
+                "enum": ["exact", "exact-permit"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "description": "Default payment configuration",
+      "properties": {
+        "recipient": {
+          "type": "string",
+          "description": "Default recipient address",
+          "pattern": "^0x[a-fA-F0-9]{40}$"
+        },
+        "amount": {
+          "type": "string",
+          "description": "Default payment amount"
+        },
+        "paymentTimeout": {
+          "type": "integer",
+          "description": "Default payment timeout in seconds",
+          "minimum": 1
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "Default response MIME type"
+        }
+      }
+    }
+  },
+  "required": ["version", "networks"]
+}
+

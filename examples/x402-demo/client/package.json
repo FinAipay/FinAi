@@ -1,0 +1,22 @@
+{
+  "name": "finai-x402-client-demo",
+  "version": "1.0.0",
+  "description": "FinAI x402 Protocol Client Demo for Base Sepolia",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts"
+  },
+  "dependencies": {
+    "@finai/chains": "workspace:*",
+    "@finai/client": "workspace:*",
+    "@finai/schemes": "workspace:*",
+    "dotenv": "^16.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}
